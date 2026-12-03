@@ -31,7 +31,7 @@ jobs:
       upload_url: ${{ steps.create_release.outputs.upload_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "true"
           path: "PineconeMC-source"
@@ -76,18 +76,7 @@ jobs:
             PORT="$(echo -n ${d} | grep -o Portable || true)"
             NAME="PineconeMC-Windows-MinGW-w64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv PineconeMC-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
-            test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
-            cd ..
-          done
-
-          for d in PineconeMC-Windows-MinGW-arm64*; do
-            cd "${d}" || continue
-            INST="$(echo -n ${d} | grep -o Setup || true)"
-            PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="PineconeMC-Windows-MinGW-arm64"
-            test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv PineconeMC-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
+            test -z "${INST}" || mv PrismLauncher-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
             cd ..
           done
@@ -112,9 +101,6 @@ jobs:
             PineconeMC-Windows-MinGW-w64-${{ env.VERSION }}.zip
             PineconeMC-Windows-MinGW-w64-Portable-${{ env.VERSION }}.zip
             PineconeMC-Windows-MinGW-w64-Setup-${{ env.VERSION }}.exe
-            PineconeMC-Windows-MinGW-arm64-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MinGW-arm64-Portable-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MinGW-arm64-Setup-${{ env.VERSION }}.exe
             PineconeMC-Windows-MSVC-arm64-${{ env.VERSION }}.zip
             PineconeMC-Windows-MSVC-arm64-Portable-${{ env.VERSION }}.zip
             PineconeMC-Windows-MSVC-arm64-Setup-${{ env.VERSION }}.exe

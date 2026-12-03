@@ -59,8 +59,8 @@
 APIPage::APIPage(QWidget* parent) : QWidget(parent), ui(new Ui::APIPage)
 {
     // This is here so you can reorder the entries in the combobox without messing stuff up
-    int comboBoxEntries[] = { PasteUpload::PasteType::Mclogs, PasteUpload::PasteType::NullPointer, PasteUpload::PasteType::PasteGG,
-                              PasteUpload::PasteType::Hastebin };
+    auto comboBoxEntries = { static_cast<int>(PasteUpload::Type::Mclogs), static_cast<int>(PasteUpload::Type::NullPointer),
+                             static_cast<int>(PasteUpload::Type::PasteGG), static_cast<int>(PasteUpload::Type::Hastebin) };
 
     static const QRegularExpression s_validUrlRegExp("https?://.+");
     static const QRegularExpression s_validMSAClientID(
@@ -69,7 +69,7 @@ APIPage::APIPage(QWidget* parent) : QWidget(parent), ui(new Ui::APIPage)
     ui->setupUi(this);
 
     for (auto pasteType : comboBoxEntries) {
-        ui->pasteTypeComboBox->addItem(PasteUpload::PasteTypes.at(pasteType).name, pasteType);
+        ui->pasteTypeComboBox->addItem(PasteUpload::Type(pasteType).toString(), pasteType);
     }
 
     void (QComboBox::*currentIndexChangedSignal)(int)(&QComboBox::currentIndexChanged);
@@ -123,7 +123,7 @@ APIPage::APIPage(QWidget* parent) : QWidget(parent), ui(new Ui::APIPage)
         });
 
         ProgressDialog dialog{this};
-        dialog.setSkipButton(true, tr("Abort"));
+        dialog.showSkipButton(tr("Abort"));
         dialog.execWithTask(&task);
     });
 }
@@ -151,7 +151,7 @@ void APIPage::updateBaseURLNote(int index)
 void APIPage::updateBaseURLPlaceholder(int index)
 {
     int pasteType = ui->pasteTypeComboBox->itemData(index).toInt();
-    QString pasteDefaultURL = PasteUpload::PasteTypes.at(pasteType).defaultBase;
+    QString pasteDefaultURL = PasteUpload::Type(pasteType).defaultBase();
     ui->baseURLEntry->setPlaceholderText(pasteDefaultURL);
 }
 
@@ -172,7 +172,7 @@ void APIPage::onAutoServersChanged() const
 
 void APIPage::loadSettings()
 {
-    auto s = APPLICATION->settings();
+    auto* s = APPLICATION->settings();
 
     int pasteType = s->get("PastebinType").toInt();
     QString pastebinURL = s->get("PastebinCustomAPIBase").toString();
@@ -180,7 +180,7 @@ void APIPage::loadSettings()
     ui->baseURLEntry->setText(pastebinURL);
     int pasteTypeIndex = ui->pasteTypeComboBox->findData(pasteType);
     if (pasteTypeIndex == -1) {
-        pasteTypeIndex = ui->pasteTypeComboBox->findData(PasteUpload::PasteType::Mclogs);
+        pasteTypeIndex = ui->pasteTypeComboBox->findData(static_cast<int>(PasteUpload::Type::Mclogs));
         ui->baseURLEntry->clear();
     }
 
@@ -196,7 +196,6 @@ void APIPage::loadSettings()
     ui->elyClientID->setText(elyClientID);
     QString metaURL = s->get("MetaURLOverride").toString();
     ui->metaURL->setText(metaURL);
-    ui->metaRefreshOnLaunchCB->setCheckState(s->get("MetaRefreshOnLaunch").toBool() ? Qt::Checked : Qt::Unchecked);
     QString resourceURL = s->get("ResourceURLOverride").toString();
     ui->resourceURL->setText(resourceURL);
     QString fmlLibsURL = s->get("LegacyFMLLibsURLOverride").toString();
@@ -214,7 +213,7 @@ void APIPage::loadSettings()
 
 void APIPage::applySettings()
 {
-    auto s = APPLICATION->settings();
+    auto* s = APPLICATION->settings();
 
     s->set("PastebinType", ui->pasteTypeComboBox->currentData().toInt());
     s->set("PastebinCustomAPIBase", ui->baseURLEntry->text());
@@ -252,7 +251,6 @@ void APIPage::applySettings()
 
     s->set("FallbackMRBlockedMods", ui->FallbackMRBlockedMods->checkState());
     s->set("MetaURLOverride", metaURL.toString());
-    s->set("MetaRefreshOnLaunch", ui->metaRefreshOnLaunchCB->checkState() == Qt::Checked);
     s->set("ResourceURLOverride", resourceURL.toString());
     s->set("LegacyFMLLibsURLOverride", fmlLibsURL.toString());
     QString flameKey = ui->flameKey->text();

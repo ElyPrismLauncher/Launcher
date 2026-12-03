@@ -42,7 +42,8 @@ class MSALoginDialog : public QDialog {
     MinecraftAccountPtr m_account;
 
    protected slots:
-    void onTaskFailed(QString reason);
+    void onAuthFlowTaskFailed(QString reason);
+    void onDeviceCodeTaskFailed(QString reason);
     void onDeviceFlowStatus(QString status);
     void onAuthFlowStatus(QString status);
     void authorizeWithBrowser(const QUrl& url);
