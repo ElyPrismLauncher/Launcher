@@ -8,13 +8,6 @@ body:
       ### Use this form to suggest a feature for PineconeMC.
 - type: input
   attributes:
-    label: Role
-    description: In what way do you use PineconeMC that needs this feature?
-    placeholder: I play modded Minecraft.
-  validations:
-    required: true
-- type: input
-  attributes:
     label: Suggestion
     description: What do you want PineconeMC to do?
     placeholder: I want the cat button to meow.
