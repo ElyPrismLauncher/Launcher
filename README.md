@@ -28,6 +28,12 @@ There are already quite a few forks out in the wild that add Ely.by support and/
 - All downloads and instructions for PineconeMC can be found on the [Releases](https://github.com/ElyPrismLauncher/Launcher/releases/latest) page.
 - Last build status can be found in the [GitHub Actions](https://github.com/ElyPrismLauncher/Launcher/actions) tab.
 
+<p align="center">
+<a href="https://repology.org/project/prismlauncher/versions">
+    <img src="https://repology.org/badge/vertical-allrepos/prismlauncher.svg?columns=3" alt="Packaging status">
+</a>
+</p>
+
 ### Development Builds
 
 Please understand that these builds are not intended for most users. There may be bugs, and other instabilities. You have been warned.

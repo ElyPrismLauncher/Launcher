@@ -39,19 +39,25 @@
 #include <QIcon>
 #include <QStyle>
 
+#include "minecraft/mod/Resource.h"
+#include "minecraft/mod/ResourceFolderModel.h"
 #include "minecraft/mod/tasks/LocalDataPackParseTask.h"
 
-ResourcePackFolderModel::ResourcePackFolderModel(const QDir& dir, BaseInstance* instance, bool isIndexed, bool createDir, QObject* parent)
+ResourcePackFolderModel::ResourcePackFolderModel(const QDir& dir,
+                                                 MinecraftInstance* instance,
+                                                 bool isIndexed,
+                                                 bool createDir,
+                                                 QObject* parent)
     : ResourceFolderModel(dir, instance, isIndexed, createDir, parent)
 {
-    m_columnNames = QStringList({ "Enable", "Image", "Name", "Pack Format", "Last Modified", "Provider", "Size", "File Name" });
-    m_columnNamesTranslated = QStringList(
-        { tr("Enable"), tr("Image"), tr("Name"), tr("Pack Format"), tr("Last Modified"), tr("Provider"), tr("Size"), tr("File Name") });
-    m_columnSortKeys = { SortType::Enabled, SortType::Name,     SortType::Name, SortType::PackFormat,
-                         SortType::Date,    SortType::Provider, SortType::Size, SortType::Filename };
-    m_columnResizeModes = { QHeaderView::Interactive, QHeaderView::Interactive, QHeaderView::Stretch,     QHeaderView::Interactive,
+    m_columnNames = QStringList({ "Enable", "Name", "Version", "Pack Format", "Last Modified", "Provider", "Size", "File Name" });
+    m_columnNamesTranslated =
+        QStringList({ "", tr("Name"), tr("Version"), tr("Pack Format"), tr("Last Modified"), tr("Provider"), tr("Size"), tr("File Name") });
+    m_columnSortKeys = { SortType::Enabled, SortType::Name,     SortType::Version, SortType::PackFormat,
+                         SortType::Date,    SortType::Provider, SortType::Size,    SortType::Filename };
+    m_columnResizeModes = { QHeaderView::Fixed,       QHeaderView::Stretch,     QHeaderView::Interactive, QHeaderView::Interactive,
                             QHeaderView::Interactive, QHeaderView::Interactive, QHeaderView::Interactive, QHeaderView::Interactive };
-    m_columnsHideable = { false, true, false, true, true, true, true, true };
+    m_columnsHideable = { false, false, true, true, true, true, true, true, true };
 }
 
 QVariant ResourcePackFolderModel::data(const QModelIndex& index, int role) const
@@ -73,12 +79,6 @@ QVariant ResourcePackFolderModel::data(const QModelIndex& index, int role) const
             }
             break;
         }
-        case Qt::DecorationRole: {
-            if (column == ImageColumn) {
-                return at(row).image({ 32, 32 }, Qt::AspectRatioMode::KeepAspectRatioByExpanding);
-            }
-            break;
-        }
         case Qt::ToolTipRole: {
             if (column == PackFormatColumn) {
                 //: The string being explained by this is in the format: ID (Lower version - Upper version)
@@ -86,11 +86,11 @@ QVariant ResourcePackFolderModel::data(const QModelIndex& index, int role) const
             }
             break;
         }
-        case Qt::SizeHintRole:
-            if (column == ImageColumn) {
-                return QSize(32, 32);
+        case Qt::CheckStateRole:
+            if (column == ActiveColumn) {
+                return at(row).enabled() ? Qt::Checked : Qt::Unchecked;
             }
-            break;
+            return {};
         default:
             break;
     }
@@ -103,6 +103,9 @@ QVariant ResourcePackFolderModel::data(const QModelIndex& index, int role) const
             break;
         case NameColumn:
             mappedIndex = index.siblingAtColumn(ResourceFolderModel::NameColumn);
+            break;
+        case VersionColumn:
+            mappedIndex = index.siblingAtColumn(ResourceFolderModel::VersionColumn);
             break;
         case DateColumn:
             mappedIndex = index.siblingAtColumn(ResourceFolderModel::DateColumn);
@@ -127,6 +130,26 @@ QVariant ResourcePackFolderModel::data(const QModelIndex& index, int role) const
     return {};
 }
 
+QList<MultiDecorationItemDelegate::Icon> ResourcePackFolderModel::icons(int row) const
+{
+    auto result = ResourceFolderModel::icons(row);
+
+    if (m_showImages) {
+        static const QSize s_iconSize = { 32, 32 };
+
+        QIcon icon;
+        if (const auto pixmap = at(row).image(s_iconSize, Qt::KeepAspectRatio); !pixmap.isNull()) {
+            icon = pixmap;
+        } else {
+            icon = QIcon::fromTheme("resourcepacks");
+        }
+
+        result.prepend({ .icon = icon, .size = s_iconSize });
+    }
+
+    return result;
+}
+
 QVariant ResourcePackFolderModel::headerData(int section, [[maybe_unused]] Qt::Orientation orientation, int role) const
 {
     switch (role) {
@@ -134,9 +157,9 @@ QVariant ResourcePackFolderModel::headerData(int section, [[maybe_unused]] Qt::O
             switch (section) {
                 case ActiveColumn:
                 case NameColumn:
+                case VersionColumn:
                 case PackFormatColumn:
                 case DateColumn:
-                case ImageColumn:
                 case ProviderColumn:
                 case SizeColumn:
                 case FileNameColumn:
@@ -151,6 +174,8 @@ QVariant ResourcePackFolderModel::headerData(int section, [[maybe_unused]] Qt::O
                     return tr("Is the resource pack enabled?");
                 case NameColumn:
                     return tr("The name of the resource pack.");
+                case VersionColumn:
+                    return tr("The version of the resource pack.");
                 case PackFormatColumn:
                     //: The string being explained by this is in the format: ID (Lower version - Upper version)
                     return tr("The resource pack format ID, as well as the Minecraft versions it was designed for.");
@@ -165,11 +190,6 @@ QVariant ResourcePackFolderModel::headerData(int section, [[maybe_unused]] Qt::O
                 default:
                     return {};
             }
-        case Qt::SizeHintRole:
-            if (section == ImageColumn) {
-                return QSize(64, 0);
-            }
-            return {};
         default:
             return {};
     }
