@@ -26,10 +26,17 @@ PineconeNetworkCheck::PineconeNetworkCheck(QNetworkAccessManager* network)
 {
     m_network = network;
 
+    if (QDate::currentDate() >= QDate(2028, 01, 01)) {
+        qCritical() << "Someone is still using this launcher in 2028. To combat domain hijacking, we will now force Freesm Launcher servers";
+
+        m_result = Result::UseFreesmLauncher;
+        finished();
+        return;
+    }
+
     static auto s_urlToResult = std::array{
         std::pair{ QUrl("https://pineconemc.ru"), Result::UsePrimary },
         std::pair{ QUrl("https://pineconemc.github.io"), Result::UseNewFallback },
-        std::pair{ QUrl("https://elyprismlauncher.github.io"), Result::UseOldFallback },
     };
     for (auto& [url, result] : s_urlToResult) {
         launchRequest(url, result);
@@ -41,7 +48,7 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::metaUrls()
     return {
         { Result::UsePrimary, "" },
         { Result::UseNewFallback, "https://pineconemc.github.io/meta/v1/" },
-        { Result::UseOldFallback, "https://elyprismlauncher.github.io/meta/v1/" },
+        { Result::UseFreesmLauncher, "https://meta.freesmlauncher.org/v1" },
     };
 }
 
@@ -50,7 +57,7 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::fmlLibsUrls()
     return {
         { Result::UsePrimary, "" },
         { Result::UseNewFallback, "https://pineconemc.github.io/files/fmllibs/" },
-        { Result::UseOldFallback, "https://elyprismlauncher.github.io/files/fmllibs/" },
+        { Result::UseFreesmLauncher, "https://files.prismlauncher.org/fmllibs/" },
     };
 }
 
@@ -59,7 +66,6 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::newsUrls()
     return {
         { Result::UsePrimary, "" },
         { Result::UseNewFallback, "https://pineconemc.github.io/feed/feed.xml" },
-        { Result::UseOldFallback, "https://elyprismlauncher.github.io/feed/feed.xml" },
     };
 }
 
@@ -68,7 +74,7 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::translationsUr
     return {
         { Result::UsePrimary, "" },
         { Result::UseNewFallback, "https://pineconemc.github.io/i18n" },
-        { Result::UseOldFallback, "https://elyprismlauncher.github.io/i18n" },
+        { Result::UseFreesmLauncher, "https://i18n.prismlauncher.org" },
     };
 }
 
@@ -120,9 +126,9 @@ bool PineconeNetworkCheck::handleUrlOverride(const QString& overrideName, const 
     return true;
 }
 
-void PineconeNetworkCheck::finished()
+void PineconeNetworkCheck::finished(bool ignoreAutoServers)
 {
-    if (!APPLICATION->settings()->get("PineconeAutoServers").toBool()) {
+    if (!ignoreAutoServers && !APPLICATION->settings()->get("PineconeAutoServers").toBool()) {
         qInfo() << "[PineconeNetworkCheck] Automatic server switching is disabled";
         return;
     }

@@ -24,7 +24,7 @@ class PineconeNetworkCheck : public QObject {
     Q_OBJECT
 
    public:
-    enum class Result : std::uint8_t { UsePrimary, UseNewFallback, UseOldFallback, Offline };
+    enum class Result : std::uint8_t { UsePrimary, UseNewFallback, Offline, UseFreesmLauncher };
     Q_ENUM(Result)
 
     explicit PineconeNetworkCheck(QNetworkAccessManager* network);
@@ -42,7 +42,7 @@ class PineconeNetworkCheck : public QObject {
     void launchRequest(const QUrl& url, Result ifSuccess);
 
     bool handleUrlOverride(const QString& overrideName, const QMap<Result, QString>& urlMap) const;
-    void finished();
+    void finished(bool ignoreAutoServers = false);
 
    private:
     QNetworkAccessManager* m_network = nullptr;

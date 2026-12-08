@@ -24,7 +24,7 @@
 #include <minecraft/PackProfile.h>
 #include <net/NetJob.h>
 
-ElyPatchTask::ElyPatchTask(MinecraftInstance *inst, RuntimeContext &context, Net::Mode mode) : m_inst(inst), m_runtimeContext(context), m_netMode(mode)
+ElyPatchTask::ElyPatchTask(MinecraftInstance* inst, Net::Mode mode) : m_inst(inst), m_netMode(mode)
 {
 }
 
@@ -130,7 +130,7 @@ void ElyPatchTask::resolveAuthlibInjector()
 
 void ElyPatchTask::applyMetaVersion(Meta::Version::Ptr metaVersion)
 {
-    metaVersion->data()->applyTo(m_inst->getPackProfile()->getProfile().get(), m_runtimeContext);
+    metaVersion->data()->applyTo(m_inst->getPackProfile()->getProfile().get(), m_inst->runtimeContext());
     emitSucceeded();
 }
 

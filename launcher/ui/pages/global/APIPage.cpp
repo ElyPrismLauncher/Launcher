@@ -106,11 +106,6 @@ APIPage::APIPage(QWidget* parent) : QWidget(parent), ui(new Ui::APIPage)
         ui->metaURL->setText(PineconeNetworkCheck::metaUrls().value(key));
         ui->legacyFMLLibsURL->setText(PineconeNetworkCheck::fmlLibsUrls().value(key));
     });
-    connect(ui->setGitHubOld, &QPushButton::clicked, this, [this] {
-        constexpr auto key = PineconeNetworkCheck::Result::UseOldFallback;
-        ui->metaURL->setText(PineconeNetworkCheck::metaUrls().value(key));
-        ui->legacyFMLLibsURL->setText(PineconeNetworkCheck::fmlLibsUrls().value(key));
-    });
 
     connect(ui->fetchFlameKey, &QPushButton::clicked, this, [this] {
         FetchFlameAPIKey task{};
@@ -123,7 +118,7 @@ APIPage::APIPage(QWidget* parent) : QWidget(parent), ui(new Ui::APIPage)
         });
 
         ProgressDialog dialog{this};
-        dialog.setSkipButton(true, tr("Abort"));
+        dialog.showSkipButton(tr("Abort"));
         dialog.execWithTask(&task);
     });
 }
@@ -160,7 +155,6 @@ void APIPage::onAutoServersChanged() const
     const bool autoServers = ui->autoServersCheckBox->isChecked();
     ui->setHostedServers->setEnabled(!autoServers);
     ui->setGitHubNew->setEnabled(!autoServers);
-    ui->setGitHubOld->setEnabled(!autoServers);
 
     ui->metaURL->setEnabled(!autoServers);
     ui->legacyFMLLibsURL->setEnabled(!autoServers);

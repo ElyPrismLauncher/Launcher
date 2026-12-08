@@ -12,10 +12,10 @@ body:
       > When writing a bug report, please use **English**. Any assistance provided will be exclusively in this language.
 
       Before submitting a bug report, please make sure you have read this *entire* form, and that:
-      * You have read the FAQ on the [website](https://pineconemc.ru/#faq) ([alternative link](https://elyprismlauncher.github.io/#faq)) and it has not answered your question.
+      * You have read the FAQ on the [website](https://pineconemc.ru/#faq) ([alternative link](https://pineconemc.github.io/#faq)) and it has not answered your question.
       * You have read the [Prism Launcher wiki](https://prismlauncher.org/wiki/) and it has not answered your question.
       * Your bug is not caused by Minecraft or any mods you have installed.
-      * Your issue has not been reported before, [make sure to use the search function!](https://github.com/ElyPrismLauncher/Launcher/issues)
+      * Your issue has not been reported before, [make sure to use the search function!](https://github.com/PineconeMC/Launcher/issues)
 
       **Do not forget to give your issue a descriptive title.** "Bug in the instance screen" makes it hard to distinguish issues at a glance.
 - type: dropdown

@@ -32,9 +32,9 @@
       <property name="geometry">
        <rect>
         <x>0</x>
-        <y>-262</y>
-        <width>820</width>
-        <height>908</height>
+        <y>0</y>
+        <width>822</width>
+        <height>1140</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout">
@@ -75,20 +75,7 @@
                </sizepolicy>
               </property>
               <property name="text">
-               <string>Set servers to GitHub (new)</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="setGitHubOld">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="text">
-               <string>Set servers to GitHub (legacy)</string>
+               <string>Set servers to GitHub</string>
               </property>
              </widget>
             </item>

@@ -89,6 +89,7 @@
 #include <net/ApiRequest.h>
 #include <net/NetJob.h>
 #include <news/NewsChecker.h>
+#include <qmessagebox.h>
 #include <tools/BaseProfiler.h>
 #include <updater/ExternalUpdater.h>
 #include "InstanceWindow.h"
@@ -403,7 +404,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     // load the news
     {
-        //m_newsChecker->reloadNews();
+        // m_newsChecker->reloadNews();
         updateNewsLabel();
     }
 
@@ -429,6 +430,33 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     view->setFocus();
 
     retranslateUi();
+
+    QMessageBox deprecationNotice;
+    deprecationNotice.setWindowTitle(tr("Deprecation Notice - Поддержка прекращена"));
+
+    const auto englishText =
+        tr("<b>PineconeMC is discontinued.</b> This is the last version of the launcher, no more updates are planned (except for critical "
+           "security fixes).<br>"
+           "You can switch to Freesm Launcher, an alternative Prism fork with identical support for Ely.by accounts, and with "
+           "automatic data migration from PineconeMC.<br>"
+           "Thank you for using PineconeMC.");
+    const auto russianText =
+        tr("<b>Поддержка PineconeMC прекращена.</b> Это самая последняя версия лаунчера, новые обновления в дальнейшем не планируются (за "
+           "исключением критических исправлений безопасности).<br>"
+           "Вы можете перейти на Freesm Launcher, альтернативный форк Prism имеющий такую же поддержку аккаунтов Ely.by, с поддержкой "
+           "миграции "
+           "данных из PineconeMC.<br>"
+           "Спасибо за использование PineconeMC.");
+
+    deprecationNotice.setText(englishText + "<br><br>" + russianText);
+    deprecationNotice.setIcon(QMessageBox::Icon::Warning);
+    deprecationNotice.addButton(QMessageBox::StandardButton::Ignore);
+
+    auto* freesmButton = deprecationNotice.addButton("Freesm Launcher Website", QMessageBox::ButtonRole::ActionRole);
+    deprecationNotice.setDefaultButton(freesmButton);
+    connect(freesmButton, &QPushButton::clicked, this, [] { DesktopServices::openUrl(QUrl("https://freesmlauncher.org")); });
+
+    deprecationNotice.exec();
 }
 
 // macOS always has a native menu bar, so these fixes are not applicable

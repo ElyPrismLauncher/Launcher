@@ -371,6 +371,7 @@ Section "@Launcher_DisplayName@"
   SectionIn RO
 
   nsExec::Exec /TIMEOUT=2000 'TaskKill /IM @Launcher_APP_BINARY_NAME@.exe /F'
+  nsExec::Exec /TIMEOUT=2000 'TaskKill /IM elyprismlauncher.exe /F'
 
   SetOutPath $INSTDIR
 
@@ -471,6 +472,7 @@ SectionEnd
 Section "Uninstall"
 
   nsExec::Exec /TIMEOUT=2000 'TaskKill /IM @Launcher_APP_BINARY_NAME@.exe /F'
+  nsExec::Exec /TIMEOUT=2000 'TaskKill /IM elyprismlauncher.exe /F'
 
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\@Launcher_CommonName@"
   DeleteRegKey HKCU SOFTWARE\@Launcher_CommonName@
@@ -478,6 +480,9 @@ Section "Uninstall"
   Delete $INSTDIR\@Launcher_APP_BINARY_NAME@.exe
   Delete $INSTDIR\@Launcher_APP_BINARY_NAME@_filelink.exe
   Delete $INSTDIR\@Launcher_APP_BINARY_NAME@_updater.exe
+  Delete $INSTDIR\elyprismlauncher.exe
+  Delete $INSTDIR\elyprismlauncher_filelink.exe
+  Delete $INSTDIR\elyprismlauncher_updater.exe
   Delete $INSTDIR\qt.conf
   Delete $INSTDIR\*.dll
 

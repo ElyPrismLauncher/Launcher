@@ -654,7 +654,7 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
     {
         // Provide a fallback for migration from PolyMC
         m_settings.reset(
-            new INISettingsObject({ BuildConfig.LAUNCHER_CONFIGFILE, "prismlauncher.cfg", "polymc.cfg", "multimc.cfg" }, this));
+            new INISettingsObject({ BuildConfig.LAUNCHER_CONFIGFILE, "elyprismlauncher.cfg", "prismlauncher.cfg", "polymc.cfg", "multimc.cfg" }, this));
 
         // Theming
         m_settings->registerSetting("IconTheme", QString());
@@ -1351,6 +1351,10 @@ bool Application::createSetupWizard()
 
 bool Application::updaterEnabled()
 {
+    if (QDate::currentDate() >= QDate(2028, 01, 01)) {
+        return false;
+    }
+
 #if defined(Q_OS_MACOS)
     return BuildConfig.UPDATER_ENABLED;
 #else

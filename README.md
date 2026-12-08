@@ -1,7 +1,7 @@
 > [!CAUTION]
 > **There's now malicious links in the wild that disguise themselves as this project.**
 >
-> Make sure that you download PineconeMC from `elyprismlauncher.github.io` and/or `pineconemc.ru`.
+> Make sure that you download PineconeMC from `pineconemc.github.io` and/or `pineconemc.ru`.
 
 <p align="center">
 <picture>
@@ -25,8 +25,8 @@ There are already quite a few forks out in the wild that add Ely.by support and/
 
 ## Installation
 
-- All downloads and instructions for PineconeMC can be found on the [Releases](https://github.com/ElyPrismLauncher/Launcher/releases/latest) page.
-- Last build status can be found in the [GitHub Actions](https://github.com/ElyPrismLauncher/Launcher/actions) tab.
+- All downloads and instructions for PineconeMC can be found on the [Releases](https://github.com/PineconeMC/Launcher/releases/latest) page.
+- Last build status can be found in the [GitHub Actions](https://github.com/PineconeMC/Launcher/actions) tab.
 
 <p align="center">
 <a href="https://repology.org/project/prismlauncher/versions">
@@ -40,8 +40,8 @@ Please understand that these builds are not intended for most users. There may b
 
 There are development builds available through:
 
-- [GitHub Actions](https://github.com/ElyPrismLauncher/Launcher/actions) (includes builds from pull requests opened by contributors)
-- [nightly.link](https://nightly.link/ElyPrismLauncher/Launcher/workflows/build/develop) (this will always point only to the latest version of develop)
+- [GitHub Actions](https://github.com/PineconeMC/Launcher/actions) (includes builds from pull requests opened by contributors)
+- [nightly.link](https://nightly.link/PineconeMC/Launcher/workflows/build/develop) (this will always point only to the latest version of develop)
 
 These have debug information in the binaries, so their file sizes are relatively larger.
 
