@@ -118,7 +118,6 @@ class Application : public QApplication {
     bool event(QEvent* event) override;
 
     SettingsObject* settings() const { return m_settings.get(); }
-    SettingsObject* playtimeSettings() const { return m_playtimeSettings.get(); }
 
     static QIcon logo();
 
@@ -254,7 +253,6 @@ class Application : public QApplication {
     std::unique_ptr<Meta::Index> m_metadataIndex;
 
     std::unique_ptr<SettingsObject> m_settings;
-    std::unique_ptr<SettingsObject> m_playtimeSettings;
     std::unique_ptr<InstanceList> m_instances;
     std::unique_ptr<IconList> m_icons;
     std::unique_ptr<JavaInstallList> m_javalist;

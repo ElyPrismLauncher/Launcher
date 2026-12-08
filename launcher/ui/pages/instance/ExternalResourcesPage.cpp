@@ -126,11 +126,9 @@ ExternalResourcesPage::ExternalResourcesPage(MinecraftInstance* instance, Resour
 
     connect(viewHeader, &QHeaderView::customContextMenuRequested, this, &ExternalResourcesPage::showHeaderContextMenu);
 
-    // always use the smallest possible size to avoid wasted space
-    m_ui->treeView->header()->resizeSection(0, 0);
+    resizeEnabledColumn();
 
     m_model->loadColumns(m_ui->treeView);
-    connect(m_ui->treeView->header(), &QHeaderView::sectionResized, this, [this] { m_model->saveColumns(m_ui->treeView); });
     connect(m_ui->filterEdit, &QLineEdit::textChanged, this, &ExternalResourcesPage::filterTextChanged);
     updateActions();
 }
@@ -188,6 +186,12 @@ void ExternalResourcesPage::filterTextChanged(const QString& newContents)
     m_filterModel->setFilterRegularExpression(m_viewFilter);
 }
 
+bool ExternalResourcesPage::apply()
+{
+    m_model->saveColumns(m_ui->treeView);
+    return true;
+}
+
 bool ExternalResourcesPage::shouldDisplay() const
 {
     return true;
@@ -212,7 +216,7 @@ bool ExternalResourcesPage::event(QEvent* ev)
 {
     if (ev->type() == QEvent::StyleChange) {
         // NOTE: style can change minimum size
-        m_ui->treeView->header()->resizeSection(0, 0);
+        resizeEnabledColumn();
     }
     return true;
 }
@@ -410,4 +414,19 @@ void ExternalResourcesPage::unlockUpdates()
     auto selection = m_filterModel->mapSelectionToSource(m_ui->treeView->selectionModel()->selection());
     m_model->setUpdateLock(selection.indexes(), EnableAction::DISABLE);
     updateActions();
+}
+
+void ExternalResourcesPage::resizeEnabledColumn()
+{
+    auto* style = m_ui->treeView->style() != nullptr ? m_ui->treeView->style() : QApplication::style();
+
+    int margin = style->pixelMetric(QStyle::PM_FocusFrameHMargin) * 2;
+
+    QStyleOptionViewItem styleOpt;
+    styleOpt.initFrom(m_ui->treeView);
+    styleOpt.rect = QRect(0, 0, m_ui->treeView->header()->minimumSectionSize(), 0);
+    styleOpt.features |= QStyleOptionViewItem::HasCheckIndicator;
+    QRect checkBoxRect = style->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &styleOpt, m_ui->treeView);
+
+    m_ui->treeView->header()->resizeSection(0, checkBoxRect.x() + checkBoxRect.width() + margin);
 }
