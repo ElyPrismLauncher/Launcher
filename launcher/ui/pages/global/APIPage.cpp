@@ -159,8 +159,8 @@ void APIPage::onAutoServersChanged() const
     ui->metaURL->setEnabled(!autoServers);
     ui->legacyFMLLibsURL->setEnabled(!autoServers);
     if (autoServers) {
-        ui->metaURL->clear();
-        ui->legacyFMLLibsURL->clear();
+        ui->metaURL->setText(APPLICATION->pineconeNetworkCheck()->activeMetaUrl(ui->metaURL->text()));
+        ui->legacyFMLLibsURL->setText(APPLICATION->pineconeNetworkCheck()->activeFmlLibsUrl(ui->legacyFMLLibsURL->text()));
     }
 }
 
