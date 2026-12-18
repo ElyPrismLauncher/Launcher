@@ -37,6 +37,7 @@ PineconeNetworkCheck::PineconeNetworkCheck(QNetworkAccessManager* network)
     static auto s_urlToResult = std::array{
         std::pair{ QUrl("https://pineconemc.ru"), Result::UsePrimary },
         std::pair{ QUrl("https://pineconemc.github.io"), Result::UseNewFallback },
+        std::pair{ QUrl("https://freesmlauncher.org"), Result::UseFreesmLauncher },
     };
     for (auto& [url, result] : s_urlToResult) {
         launchRequest(url, result);
@@ -76,6 +77,16 @@ QMap<PineconeNetworkCheck::Result, QString> PineconeNetworkCheck::translationsUr
         { Result::UseNewFallback, "https://pineconemc.github.io/i18n" },
         { Result::UseFreesmLauncher, "https://i18n.prismlauncher.org" },
     };
+}
+
+QString PineconeNetworkCheck::activeMetaUrl(const QString& defaultValue) const
+{
+    return metaUrls().value(m_result, defaultValue);
+}
+
+QString PineconeNetworkCheck::activeFmlLibsUrl(const QString& defaultValue) const
+{
+    return fmlLibsUrls().value(m_result, defaultValue);
 }
 
 void PineconeNetworkCheck::launchRequest(const QUrl& url, Result ifSuccess)

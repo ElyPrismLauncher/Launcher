@@ -35,6 +35,9 @@ class PineconeNetworkCheck : public QObject {
     static QMap<Result, QString> newsUrls();
     static QMap<Result, QString> translationsUrls();
 
+    QString activeMetaUrl(const QString& defaultValue) const;
+    QString activeFmlLibsUrl(const QString& defaultValue) const;
+
    signals:
     void shouldReloadNews(QString newUrl);
 

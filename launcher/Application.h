@@ -198,6 +198,8 @@ class Application : public QApplication {
 
     static QUrl normalizeImportUrl(const QString& url);
 
+    PineconeNetworkCheck* pineconeNetworkCheck() const { return m_pineconeNetworkCheck.get(); }
+
    signals:
     void updateAllowedChanged(bool status);
     void globalSettingsAboutToOpen();
